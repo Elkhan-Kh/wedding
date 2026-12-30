@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Фидана и Раим — приглашение на свадьбу</title>
+<meta name="description" content="Фидана и Раим приглашают вас на свою свадьбу 7 января 2027 года.">
+<meta property="og:title" content="Фидана и Раим — приглашение на свадьбу">
+<meta property="og:description" content="7 января 2027, 18:00. Будем счастливы видеть вас!">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F6EEEC;
+  --surface: #FFF8F6;
+  --ink: #2B1530;
+  --muted: #6E5566;
+  --gold: #9C7431;
+  --pom: #A3203A;
+  --pom-deep: #5E0F1F;
+  --line: rgba(43, 21, 48, .16);
+  --hero-a: #2B1530;
+  --hero-b: #4A1B3A;
+  --hero-ink: #F6EAE4;
+  --hero-gold: #D8B46A;
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1C0E1A;
+    --surface: #281625;
+    --ink: #F3E6E2;
+    --muted: #BFA7B3;
+    --gold: #D8B46A;
+    --pom: #D2445C;
+    --pom-deep: #6E1426;
+    --line: rgba(243, 230, 226, .16);
+    --hero-a: #140912;
+    --hero-b: #33122B;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1C0E1A;
+  --surface: #281625;
+  --ink: #F3E6E2;
+  --muted: #BFA7B3;
+  --gold: #D8B46A;
+  --pom: #D2445C;
+  --pom-deep: #6E1426;
+  --line: rgba(243, 230, 226, .16);
+  --hero-a: #140912;
+  --hero-b: #33122B;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: inherit; }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Alegreya", Georgia, "Times New Roman", serif;
+  font-size: 1.125rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 94svh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 4rem 1.25rem 5rem;
+  color: var(--hero-ink);
+  background:
+    radial-gradient(120% 80% at 50% 0%, var(--hero-b) 0%, var(--hero-a) 70%);
+}
+.seeds { position: absolute; inset: 0; pointer-events: none; }
+.seed {
+  position: absolute;
+  top: -6%;
+  left: var(--x);
+  width: var(--s);
+  height: calc(var(--s) * 1.25);
+  border-radius: 50% 50% 46% 46% / 62% 62% 38% 38%;
+  background: radial-gradient(circle at 35% 28%, #FFB3BE 0 10%, #D2445C 42%, #6E1426 100%);
+  opacity: var(--o);
+  filter: blur(var(--b));
+  animation: fall var(--d) linear var(--delay) infinite;
+}
+@keyframes fall {
+  from { transform: translate3d(0, -8vh, 0) rotate(0deg); }
+  to   { transform: translate3d(var(--drift), 108vh, 0) rotate(var(--rot)); }
+}
+.hero-inner { position: relative; z-index: 1; max-width: 40rem; }
+.monogram { width: min(46vw, 190px); height: auto; display: block; margin: 0 auto 2rem; }
+.monogram .ring, .monogram .crown {
+  fill: none; stroke: var(--hero-gold); stroke-width: 1.4;
+  stroke-dasharray: 600; stroke-dashoffset: 600;
+  animation: draw 2.4s cubic-bezier(.6,.1,.3,1) .2s forwards;
+}
+.monogram .crown { animation-delay: 1.6s; animation-duration: 1.2s; }
+.monogram .letter {
+  font-family: "Forum", Georgia, serif;
+  font-size: 74px;
+  fill: transparent; stroke: var(--hero-gold); stroke-width: .9;
+  stroke-dasharray: 320; stroke-dashoffset: 320;
+  animation: draw 2.2s ease .9s forwards, fillin 1s ease 2.6s forwards;
+}
+.monogram .amp {
+  font-family: "Alegreya", Georgia, serif; font-style: italic; font-size: 26px;
+  fill: var(--hero-gold); opacity: 0; animation: fade 1s ease 2.6s forwards;
+}
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes fillin { to { fill: var(--hero-gold); } }
+@keyframes fade { to { opacity: 1; } }
+
+.names {
+  font-family: "Forum", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(3.2rem, 13vw, 6.8rem);
+  line-height: .95;
+  letter-spacing: .01em;
+  margin: 0;
+}
+.names span { display: block; }
+.names .divider {
+  display: flex; align-items: center; justify-content: center; gap: .9rem;
+  margin: 1.1rem auto; width: min(18rem, 70%);
+}
+.names .divider::before, .names .divider::after {
+  content: ""; flex: 1; height: 1px; background: var(--hero-gold); opacity: .6;
+}
+.names .divider i {
+  width: 9px; height: 11px; border-radius: 50% 50% 46% 46% / 62% 62% 38% 38%;
+  background: #D2445C; display: block;
+}
+.hero-date { margin: 2rem 0 .4rem; font-size: 1.3rem; letter-spacing: .02em; }
+.hero-place { margin: 0; color: rgba(246, 234, 228, .72); }
+
+.countdown {
+  display: flex; justify-content: center; gap: clamp(.9rem, 4vw, 2.2rem);
+  margin-top: 2.5rem; font-variant-numeric: tabular-nums;
+}
+.countdown div { min-width: 3.6rem; }
+.countdown b {
+  display: block; font-family: "Forum", Georgia, serif; font-weight: 400;
+  font-size: clamp(2rem, 8vw, 2.8rem); line-height: 1; color: var(--hero-gold);
+}
+.countdown small { font-size: .9rem; color: rgba(246, 234, 228, .7); }
+.countdown-done { margin-top: 2.5rem; font-size: 1.3rem; color: var(--hero-gold); }
+
+.scroll-hint {
+  position: absolute; bottom: 1.4rem; left: 50%; transform: translateX(-50%);
+  z-index: 1; color: rgba(246, 234, 228, .7); font-size: .95rem; text-decoration: none;
+}
+
+/* ---------- Sections ---------- */
+main { padding: 0 1.25rem; }
+section.block { max-width: 40rem; margin: 0 auto; padding: 5.5rem 0 0; }
+section.wide { max-width: 64rem; }
+h2 {
+  font-family: "Forum", Georgia, serif; font-weight: 400;
+  font-size: clamp(2.1rem, 6vw, 2.9rem); line-height: 1.1; margin: 0 0 1.4rem;
+  text-align: center;
+}
+.lead { font-size: 1.25rem; text-align: center; margin: 0 auto; max-width: 34rem; }
+.lead + .lead { margin-top: 1rem; }
+.signature { text-align: center; margin-top: 1.6rem; color: var(--muted); font-style: italic; }
+
+/* gallery */
+.gallery {
+  display: grid; gap: 1rem;
+  grid-template-columns: repeat(3, 1fr);
+}
+.gallery figure { margin: 0; }
+.gallery figure:nth-child(2) { margin-top: 2.5rem; }
+.gallery svg { display: block; width: 100%; height: auto; border-radius: 2px; }
+.gallery figcaption { margin-top: .6rem; color: var(--muted); font-size: 1rem; text-align: center; font-style: italic; }
+@media (max-width: 640px) {
+  .gallery { grid-template-columns: 1fr 1fr; }
+  .gallery figure:nth-child(2) { margin-top: 0; }
+  .gallery figure:nth-child(3) { grid-column: 1 / -1; }
+  .gallery figure:nth-child(3) svg { aspect-ratio: 16 / 10; }
+}
+
+/* timeline */
+.timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+.timeline::before {
+  content: ""; position: absolute; left: 4.6rem; top: .6rem; bottom: .6rem; width: 1px; background: var(--line);
+}
+.timeline li { display: grid; grid-template-columns: 4.6rem 1fr; gap: 1.6rem; padding: .8rem 0; position: relative; }
+.timeline li::after {
+  content: ""; position: absolute; left: calc(4.6rem - 4px); top: 1.55rem;
+  width: 9px; height: 9px; border-radius: 50%; background: var(--pom);
+}
+.timeline time { font-family: "Forum", Georgia, serif; font-size: 1.5rem; color: var(--gold); text-align: right; line-height: 1.6; }
+.timeline h3 { margin: 0; font-size: 1.2rem; font-weight: 500; }
+.timeline p { margin: .1rem 0 0; color: var(--muted); }
+
+/* place */
+.place { text-align: center; }
+.place .venue { font-family: "Forum", Georgia, serif; font-size: 1.8rem; margin: 0; }
+.place .address { color: var(--muted); margin: .3rem 0 1.4rem; }
+.btn-line {
+  display: inline-block; padding: .7rem 1.4rem; border: 1px solid var(--gold);
+  color: var(--ink); text-decoration: none; border-radius: 999px; font-size: 1rem;
+  transition: background .2s, color .2s;
+}
+.btn-line:hover { background: var(--gold); color: var(--bg); }
+
+/* dress code */
+.swatches { display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap; margin-top: 1.6rem; }
+.swatch { text-align: center; font-size: .95rem; color: var(--muted); width: 5.5rem; }
+.swatch i { display: block; width: 3.4rem; height: 3.4rem; border-radius: 50%; margin: 0 auto .5rem; border: 1px solid var(--line); }
+
+/* RSVP */
+.rsvp-card {
+  background: var(--surface); border: 1px solid var(--line);
+  padding: clamp(1.4rem, 5vw, 2.6rem); border-radius: 4px; position: relative; overflow: hidden;
+}
+.deadline { text-align: center; color: var(--muted); margin: -.6rem 0 2rem; }
+.field { margin-bottom: 1.5rem; }
+.field > label, .field > .label { display: block; font-weight: 500; margin-bottom: .45rem; }
+input[type="text"], select, textarea {
+  width: 100%; font: inherit; color: var(--ink); background: transparent;
+  border: 0; border-bottom: 1px solid var(--line); padding: .5rem 0; border-radius: 0;
+}
+input[type="text"]:focus, select:focus, textarea:focus { outline: none; border-bottom-color: var(--gold); }
+select { appearance: none; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 12px) 55%, calc(100% - 6px) 55%; background-size: 6px 6px; background-repeat: no-repeat;
+}
+select option { background: var(--surface); color: var(--ink); }
+textarea { resize: vertical; min-height: 5rem; }
+.choice { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+.choice input { position: absolute; opacity: 0; pointer-events: none; }
+.choice label {
+  display: block; text-align: center; padding: .75rem .5rem; border: 1px solid var(--line);
+  border-radius: 999px; cursor: pointer; transition: background .2s, border-color .2s, color .2s; font-size: 1.02rem;
+}
+.choice input:checked + label { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.choice input:focus-visible + label { outline: 2px solid var(--gold); outline-offset: 3px; }
+.error { color: var(--pom); font-size: .95rem; margin: .4rem 0 0; min-height: 1.2em; }
+.btn-main {
+  width: 100%; font: inherit; font-size: 1.1rem; padding: .95rem; border: 0; border-radius: 999px;
+  background: var(--pom); color: #FFF4F2; cursor: pointer; transition: background .2s, transform .1s;
+}
+.btn-main:hover { background: var(--pom-deep); }
+.btn-main:active { transform: scale(.99); }
+.btn-main[disabled] { opacity: .7; cursor: progress; }
+[hidden] { display: none !important; }
+
+.done { text-align: center; padding: 1rem 0; }
+.done h3 { font-family: "Forum", Georgia, serif; font-weight: 400; font-size: 2rem; margin: .4rem 0 .6rem; }
+.done p { margin: 0 0 1.4rem; color: var(--muted); }
+.link-btn { background: none; border: 0; font: inherit; color: var(--gold); text-decoration: underline; cursor: pointer; padding: 0; }
+
+.fallback { margin-top: 1.4rem; padding: 1.1rem 1.2rem; border: 1px solid var(--pom); border-radius: 4px; }
+.fallback p { margin: 0; }
+.btn-wa {
+  display: inline-block; padding: .65rem 1.2rem; border-radius: 999px; background: #1F7A4D; color: #fff; text-decoration: none;
+}
+
+.burst { position: absolute; inset: 0; pointer-events: none; }
+.burst span {
+  position: absolute; left: 50%; top: 40%; width: 9px; height: 11px;
+  border-radius: 50% 50% 46% 46% / 62% 62% 38% 38%;
+  background: radial-gradient(circle at 35% 28%, #FFB3BE 0 10%, #D2445C 42%, #6E1426 100%);
+  animation: burst 1.3s cubic-bezier(.15,.7,.3,1) forwards;
+}
+@keyframes burst {
+  from { transform: translate(-50%, -50%) scale(.4); opacity: 1; }
+  to   { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) rotate(var(--r)) scale(1); opacity: 0; }
+}
+
+
+footer { text-align: center; padding: 6rem 1.25rem 3rem; color: var(--muted); }
+footer .sig { font-family: "Forum", Georgia, serif; font-size: 1.8rem; color: var(--ink); margin: .3rem 0 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .seed, .burst { display: none; }
+  .monogram .ring, .monogram .crown, .monogram .letter { animation: none; stroke-dashoffset: 0; }
+  .monogram .letter { fill: var(--hero-gold); }
+  .monogram .amp { animation: none; opacity: 1; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="seeds" id="seeds" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <svg class="monogram" viewBox="0 0 200 200" role="img" aria-label="Монограмма Ф и Р">
+      <path class="crown" d="M86 22 L90 10 L95 19 L100 6 L105 19 L110 10 L114 22" />
+      <circle class="ring" cx="100" cy="108" r="84" />
+      <text class="letter" x="62" y="134" text-anchor="middle">Ф</text>
+      <text class="amp" x="100" y="128" text-anchor="middle">&amp;</text>
+      <text class="letter" x="140" y="134" text-anchor="middle">Р</text>
+    </svg>
+    <h1 class="names">
+      <span>Фидана</span>
+      <span class="divider" aria-hidden="true"><i></i></span>
+      <span>Раим</span>
+    </h1>
+    <p class="hero-date">7 января 2027, четверг, 18:00</p>
+    <p class="hero-place">Алматы, ресторан «Анар»</p>
+    <div class="countdown" id="countdown" aria-live="off">
+      <div><b id="cd-d">0</b><small id="cd-dl">дней</small></div>
+      <div><b id="cd-h">0</b><small id="cd-hl">часов</small></div>
+      <div><b id="cd-m">0</b><small id="cd-ml">минут</small></div>
+      <div><b id="cd-s">0</b><small id="cd-sl">секунд</small></div>
+    </div>
+    <p class="countdown-done" id="countdown-done" hidden>Этот день настал!</p>
+  </div>
+  <a class="scroll-hint" href="#invite">Листайте вниз</a>
+</header>
+
+<main>
+  <section class="block" id="invite">
+    <h2>Дорогие родные и друзья</h2>
+    <p class="lead">Мы решили соединить наши жизни и очень хотим, чтобы в этот день вы были рядом с нами.</p>
+    <p class="lead">Приглашаем вас разделить с нами радость 7 января 2027 года.</p>
+    <p class="signature">С любовью, Фидана и Раим</p>
+  </section>
+
+  <section class="block wide" aria-labelledby="us-title">
+    <h2 id="us-title">Немного о нас</h2>
+    <div class="gallery">
+      <figure>
+        <svg viewBox="0 0 400 500" role="img" aria-label="Горы на закате">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#3B1C3F"/>
+              <stop offset=".55" stop-color="#C2566B"/>
+              <stop offset="1" stop-color="#F2B880"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="500" fill="url(#sky)"/>
+          <circle cx="270" cy="300" r="54" fill="#FFD9A6" opacity=".9"/>
+          <path d="M0 330 L70 250 L120 290 L190 190 L250 270 L300 220 L400 310 L400 500 L0 500Z" fill="#6B2A4A"/>
+          <path d="M175 208 L190 190 L206 212 L196 206 L188 214Z M286 236 L300 220 L314 240 L303 234 L296 242Z" fill="#F6E7EA"/>
+          <path d="M0 380 L90 320 L160 360 L240 300 L320 350 L400 320 L400 500 L0 500Z" fill="#4A1B3A"/>
+          <path d="M0 440 L120 400 L230 430 L330 395 L400 420 L400 500 L0 500Z" fill="#2B1530"/>
+        </svg>
+        <figcaption>Наши любимые горы</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 400 500" role="img" aria-label="Два обручальных кольца на шёлке">
+          <defs>
+            <linearGradient id="silk" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#F3E1DD"/>
+              <stop offset=".5" stop-color="#E3C3C2"/>
+              <stop offset="1" stop-color="#C99AA4"/>
+            </linearGradient>
+            <linearGradient id="goldg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#F7E2A8"/>
+              <stop offset=".5" stop-color="#C99A45"/>
+              <stop offset="1" stop-color="#8A6224"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="500" fill="url(#silk)"/>
+          <path d="M0 140 C120 100 200 220 400 160 L400 200 C220 270 110 150 0 200Z" fill="#FFF6F3" opacity=".45"/>
+          <path d="M0 360 C140 320 240 420 400 370 L400 400 C250 460 120 360 0 410Z" fill="#B98290" opacity=".3"/>
+          <ellipse cx="170" cy="270" rx="78" ry="64" fill="none" stroke="url(#goldg)" stroke-width="15"/>
+          <ellipse cx="238" cy="292" rx="70" ry="58" fill="none" stroke="url(#goldg)" stroke-width="12"/>
+          <path d="M140 220 C160 210 190 210 205 222" fill="none" stroke="#FFF4D6" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+          <path d="M218 193 L230 180 L242 193 L230 210Z" fill="#FFFFFF" stroke="#E7D9E8" stroke-width="2"/>
+        </svg>
+        <figcaption>Да, тысячу раз да</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 400 500" role="img" aria-label="Разрезанный гранат">
+          <defs>
+            <radialGradient id="pomskin" cx=".4" cy=".35" r=".75">
+              <stop offset="0" stop-color="#E05A6C"/>
+              <stop offset="1" stop-color="#7A1427"/>
+            </radialGradient>
+          </defs>
+          <rect width="400" height="500" fill="#2A1727"/>
+          <ellipse cx="200" cy="420" rx="150" ry="18" fill="#000" opacity=".25"/>
+          <circle cx="200" cy="270" r="140" fill="url(#pomskin)"/>
+          <circle cx="200" cy="270" r="118" fill="#F2D9C9"/>
+          <g id="pom-seeds"></g>
+          <path d="M200 152 L200 388 M82 270 L318 270" stroke="#F2D9C9" stroke-width="6" opacity=".9"/>
+        </svg>
+        <figcaption>Гранат — на счастье</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="plan-title">
+    <h2 id="plan-title">Программа вечера</h2>
+    <ol class="timeline">
+      <li><time>17:30</time><div><h3>Сбор гостей</h3><p>Встречаем вас с напитками и музыкой.</p></div></li>
+      <li><time>18:00</time><div><h3>Церемония</h3><p>Самый важный момент дня.</p></div></li>
+      <li><time>19:00</time><div><h3>Праздничный ужин</h3><p>Тосты, танцы и много любви.</p></div></li>
+      <li><time>23:00</time><div><h3>Свадебный торт</h3><p>Сладкое завершение вечера.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="block place" aria-labelledby="place-title">
+    <h2 id="place-title">Где</h2>
+    <p class="venue">Ресторан «Анар»</p>
+    <p class="address">Алматы, проспект Абая, 1</p>
+    <a class="btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%20%D0%90%D0%B1%D0%B0%D1%8F%201" target="_blank" rel="noopener">Открыть на карте</a>
+  </section>
+
+  <section class="block" aria-labelledby="dress-title">
+    <h2 id="dress-title">Дресс-код</h2>
+    <p class="lead">Будем рады, если вы поддержите палитру нашего вечера.</p>
+    <div class="swatches">
+      <div class="swatch"><i style="background:#2B1530"></i>Слива</div>
+      <div class="swatch"><i style="background:#A3203A"></i>Гранат</div>
+      <div class="swatch"><i style="background:#D9A9AE"></i>Пыльная роза</div>
+      <div class="swatch"><i style="background:#F3E6DC"></i>Жемчуг</div>
+      <div class="swatch"><i style="background:#C9A35A"></i>Золото</div>
+    </div>
+  </section>
+
+  <section class="block" id="rsvp" aria-labelledby="rsvp-title">
+    <h2 id="rsvp-title">Вы придёте?</h2>
+    <p class="deadline">Пожалуйста, ответьте до 4 января</p>
+    <div class="rsvp-card">
+      <form id="rsvp-form" novalidate>
+        <input type="checkbox" name="botcheck" id="botcheck" tabindex="-1" autocomplete="off" style="display:none">
+        <div class="field">
+          <label for="f-name">Ваше имя и фамилия</label>
+          <input type="text" id="f-name" name="name" autocomplete="name" maxlength="80" required>
+          <p class="error" id="err-name"></p>
+        </div>
+        <div class="field">
+          <span class="label" id="att-label">Сможете быть с нами?</span>
+          <div class="choice" role="radiogroup" aria-labelledby="att-label">
+            <input type="radio" id="att-yes" name="attending" value="yes" checked>
+            <label for="att-yes">Да, с радостью</label>
+            <input type="radio" id="att-no" name="attending" value="no">
+            <label for="att-no">К сожалению, нет</label>
+          </div>
+        </div>
+        <div id="yes-fields">
+          <div class="field">
+            <label for="f-guests">Сколько человек будет с вами</label>
+            <select id="f-guests" name="guests">
+              <option value="0">Приду один / одна</option>
+              <option value="1">+1</option>
+              <option value="2">+2</option>
+              <option value="3">+3</option>
+              <option value="4">+4</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-menu">Пожелания по меню</label>
+            <select id="f-menu" name="menu">
+              <option>Без ограничений</option>
+              <option>Вегетарианское</option>
+              <option>Без глютена</option>
+              <option>Есть аллергия — напишу ниже</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-msg">Пара слов молодожёнам</label>
+          <textarea id="f-msg" name="message" maxlength="600" rows="3"></textarea>
+        </div>
+        <button class="btn-main" type="submit" id="submit-btn">Отправить ответ</button>
+        <div class="fallback" id="fallback" role="alert" hidden>
+          <p id="fallback-text">Не удалось отправить ответ. Проверьте интернет и нажмите «Отправить ответ» ещё раз.</p>
+        </div>
+      </form>
+      <div class="done" id="done" hidden>
+        <h3 id="done-title">Спасибо!</h3>
+        <p id="done-text">Ваш ответ сохранён.</p>
+        <button class="link-btn" type="button" id="edit-btn">Изменить ответ</button>
+      </div>
+      <div class="burst" id="burst" aria-hidden="true"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Ждём вас!</p>
+  <p class="sig">Фидана и Раим</p>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var WEB3FORMS_KEY = "0b9f6f7c-e206-4fe8-b0cb-bd35ef2aa449";
+  var EVENT_DATE = new Date("2027-01-07T18:00:00+05:00").getTime();
+
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function plural(n, one, few, many) {
+    var n10 = n % 10, n100 = n % 100;
+    if (n10 === 1 && n100 !== 11) return one;
+    if (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) return few;
+    return many;
+  }
+
+  /* ---------- Falling pomegranate seeds ---------- */
+  var seedsBox = document.getElementById("seeds");
+  if (!reduceMotion) {
+    var count = window.innerWidth < 600 ? 16 : 28;
+    for (var i = 0; i < count; i++) {
+      var s = document.createElement("span");
+      s.className = "seed";
+      var size = 6 + Math.random() * 9;
+      s.style.setProperty("--x", (Math.random() * 100).toFixed(1) + "%");
+      s.style.setProperty("--s", size.toFixed(1) + "px");
+      s.style.setProperty("--d", (9 + Math.random() * 10).toFixed(1) + "s");
+      s.style.setProperty("--delay", (-Math.random() * 18).toFixed(1) + "s");
+      s.style.setProperty("--drift", ((Math.random() - .5) * 120).toFixed(0) + "px");
+      s.style.setProperty("--rot", ((Math.random() - .5) * 540).toFixed(0) + "deg");
+      s.style.setProperty("--o", (.45 + Math.random() * .5).toFixed(2));
+      s.style.setProperty("--b", size < 8 ? "1px" : "0px");
+      seedsBox.appendChild(s);
+    }
+  }
+
+  /* ---------- Pomegranate illustration seeds ---------- */
+  var g = document.getElementById("pom-seeds");
+  var ns = "http://www.w3.org/2000/svg";
+  for (var k = 0; k < 140; k++) {
+    var a = Math.random() * Math.PI * 2;
+    var r = Math.sqrt(Math.random()) * 108;
+    var cx = 200 + Math.cos(a) * r, cy = 270 + Math.sin(a) * r;
+    var e = document.createElementNS(ns, "ellipse");
+    e.setAttribute("cx", cx.toFixed(1));
+    e.setAttribute("cy", cy.toFixed(1));
+    e.setAttribute("rx", (5 + Math.random() * 2).toFixed(1));
+    e.setAttribute("ry", (6.5 + Math.random() * 2).toFixed(1));
+    e.setAttribute("transform", "rotate(" + (Math.random() * 360).toFixed(0) + " " + cx.toFixed(1) + " " + cy.toFixed(1) + ")");
+    e.setAttribute("fill", Math.random() > .3 ? "#C42A45" : "#E0566C");
+    g.appendChild(e);
+  }
+
+  /* ---------- Countdown ---------- */
+  var cd = {
+    d: document.getElementById("cd-d"), h: document.getElementById("cd-h"),
+    m: document.getElementById("cd-m"), s: document.getElementById("cd-s"),
+    dl: document.getElementById("cd-dl"), hl: document.getElementById("cd-hl"),
+    ml: document.getElementById("cd-ml"), sl: document.getElementById("cd-sl")
+  };
+  function tick() {
+    var diff = EVENT_DATE - Date.now();
+    if (diff <= 0) {
+      document.getElementById("countdown").hidden = true;
+      document.getElementById("countdown-done").hidden = false;
+      return;
+    }
+    var sec = Math.floor(diff / 1000);
+    var d = Math.floor(sec / 86400), h = Math.floor(sec % 86400 / 3600),
+        m = Math.floor(sec % 3600 / 60), s = sec % 60;
+    cd.d.textContent = d; cd.dl.textContent = plural(d, "день", "дня", "дней");
+    cd.h.textContent = h; cd.hl.textContent = plural(h, "час", "часа", "часов");
+    cd.m.textContent = m; cd.ml.textContent = plural(m, "минута", "минуты", "минут");
+    cd.s.textContent = s; cd.sl.textContent = plural(s, "секунда", "секунды", "секунд");
+    setTimeout(tick, 1000 - (Date.now() % 1000));
+  }
+  tick();
+
+  /* ---------- Local memory of the guest's answer ---------- */
+  function lsGet(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function lsSet(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
+
+  /* ---------- RSVP form ---------- */
+  var form = document.getElementById("rsvp-form");
+  var nameInput = document.getElementById("f-name");
+  var errName = document.getElementById("err-name");
+  var yesFields = document.getElementById("yes-fields");
+  var submitBtn = document.getElementById("submit-btn");
+  var errorBox = document.getElementById("fallback");
+  var done = document.getElementById("done");
+
+  function attendingValue() {
+    return document.getElementById("att-yes").checked ? "yes" : "no";
+  }
+  function syncYesFields() { yesFields.hidden = attendingValue() !== "yes"; }
+  document.getElementById("att-yes").addEventListener("change", syncYesFields);
+  document.getElementById("att-no").addEventListener("change", syncYesFields);
+
+  var saved = lsGet("rsvp-answer");
+  if (saved) {
+    try {
+      var prev = JSON.parse(saved);
+      nameInput.value = prev.name || "";
+      document.getElementById(prev.attending === "no" ? "att-no" : "att-yes").checked = true;
+      document.getElementById("f-guests").value = String(prev.guests || 0);
+      if (prev.menu) document.getElementById("f-menu").value = prev.menu;
+      document.getElementById("f-msg").value = prev.message || "";
+      syncYesFields();
+      showDone(prev, false);
+    } catch (e) {}
+  }
+
+  document.getElementById("edit-btn").addEventListener("click", function () {
+    done.hidden = true;
+    form.hidden = false;
+    nameInput.focus();
+  });
+
+  function burst() {
+    if (reduceMotion) return;
+    var box = document.getElementById("burst");
+    box.textContent = "";
+    for (var i = 0; i < 26; i++) {
+      var sp = document.createElement("span");
+      var ang = Math.random() * Math.PI * 2, dist = 90 + Math.random() * 170;
+      sp.style.setProperty("--tx", (Math.cos(ang) * dist).toFixed(0) + "px");
+      sp.style.setProperty("--ty", (Math.sin(ang) * dist).toFixed(0) + "px");
+      sp.style.setProperty("--r", ((Math.random() - .5) * 720).toFixed(0) + "deg");
+      sp.style.animationDelay = (Math.random() * .15).toFixed(2) + "s";
+      box.appendChild(sp);
+    }
+    setTimeout(function () { box.textContent = ""; }, 1700);
+  }
+
+  function showDone(data, animate) {
+    var first = (data.name || "").trim().split(/\s+/)[0];
+    document.getElementById("done-title").textContent = first ? "Спасибо, " + first + "!" : "Спасибо!";
+    document.getElementById("done-text").textContent = data.attending === "yes"
+      ? "Ваш ответ отправлен. Ждём вас 7 января!"
+      : "Ваш ответ отправлен. Нам будет вас не хватать.";
+    form.hidden = true;
+    done.hidden = false;
+    if (animate) burst();
+  }
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    errorBox.hidden = true;
+    var name = nameInput.value.trim();
+    if (name.length < 2) {
+      errName.textContent = "Напишите имя, чтобы мы знали, кто ответил.";
+      nameInput.focus();
+      return;
+    }
+    errName.textContent = "";
+
+    var attending = attendingValue();
+    var guests = attending === "yes" ? parseInt(document.getElementById("f-guests").value, 10) || 0 : 0;
+    var data = {
+      name: name,
+      attending: attending,
+      guests: guests,
+      menu: attending === "yes" ? document.getElementById("f-menu").value : "",
+      message: document.getElementById("f-msg").value.trim()
+    };
+
+    var payload = {
+      access_key: WEB3FORMS_KEY,
+      subject: (attending === "yes" ? "Придёт: " : "Не сможет: ") + name,
+      from_name: "Свадебный сайт Фиданы и Раима",
+      botcheck: document.getElementById("botcheck").checked,
+      "Имя": name,
+      "Придёт": attending === "yes" ? "Да" : "Нет",
+      "Всего человек": attending === "yes" ? String(1 + guests) : "0",
+      "Меню": data.menu || "—",
+      "Сообщение": data.message || "—"
+    };
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Отправляем…";
+
+    fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload)
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (json) {
+        if (!res.ok || json.success === false) throw new Error(json.message || "send-failed");
+      });
+    }).then(function () {
+      lsSet("rsvp-answer", JSON.stringify(data));
+      showDone(data, true);
+    }).catch(function () {
+      errorBox.hidden = false;
+    }).then(function () {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Отправить ответ";
+    });
+  });
+})();
+</script>
+</body>
+</html>
